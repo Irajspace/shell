@@ -9,6 +9,12 @@ const rl = readline.createInterface({
 rl.setPrompt("$ ");
 rl.prompt();
 rl.on("line",(answer)=>{
+  if(answer.startsWith("echo "))
+  {
+    const text = answer.slice(5); 
+    console.log(text);
+    rl.prompt();
+  }
   if(answer==='exit'){
     rl.close();
   }
