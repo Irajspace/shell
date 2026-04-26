@@ -5,12 +5,20 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
-// TODO: Uncomment the code below to pass the first stage
-async function question(){
-  await rl.question("$ ", (answer) => {
-  console.log(`${answer}: command not found`)
-   question()
-});
 
-}
-question();
+rl.setPrompt("$ ");
+rl.prompt();
+rl.on("line",(answer)=>{
+  if(answer==='exit'){
+    rl.close();
+  }
+  else
+  {
+     console.log(`${answer}: command not found`)
+     rl.prompt();
+  }
+ 
+})
+rl.on("close",()=>{
+  process.exit(0);
+})
