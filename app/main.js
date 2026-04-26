@@ -6,7 +6,11 @@ const rl = readline.createInterface({
 });
 
 // TODO: Uncomment the code below to pass the first stage
-rl.question("$ ", (answer) => {
+async function question(){
+  await rl.question("$ ", (answer) => {
   console.log(`${answer}: command not found`)
-  rl.close();
+   question()
 });
+
+}
+question();
