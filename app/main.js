@@ -15,7 +15,7 @@ rl.on("line",(answer)=>{
     console.log(text);
     rl.prompt();
   }
-  if(answer==='exit'){
+  else if(answer==='exit'){
     rl.close();
   }
   else
