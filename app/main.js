@@ -76,7 +76,7 @@ rl.on("line", async (answer) => {
       try {
         await fs.access(fullPath, fs.constants.X_OK);
 
-        const child = spawn(fullPath, [command, ...args], {
+        const child = spawn(fullPath, ...args, {
           stdio: "inherit",
         });
 
