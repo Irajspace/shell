@@ -13,17 +13,18 @@ rl.on("line",(answer)=>{
   if(answer.startsWith("type "))
   {
     const text=answer.slice(5);
-    for(let i=0;i<allowed.length; i++)
-    {
+    
       if(allowed.includes(text))
       {
         console.log(`${text} is a shell builtin`)
+        
       }
       else
       {
         console.log(`${text}: not found`)
+        
       }
-    }
+    
     
     rl.prompt();
 
