@@ -22,32 +22,28 @@ rl.on("line",async (answer)=>{
         return;
         
       }
-      const dirpath=process.env.PATH.split(path.delimiter);
-      for (let dirs of dirpath)
-      {
-        const fullPath=path.join(dirs,text);
-         try {
-       
-        await fs.access(fullPath, fs.constants.X_OK);
+      const dirpaths = process.env.PATH.split(path.delimiter);
 
-        console.log(`${text} is ${fullPath}`);
-        rl.prompt();
-        return; 
-      } catch (err) {
-        console.log(`${text}: not found`);
-         rl.prompt();
-      }
-    }
+let found = false;
 
-      
-      
-        
-      
+for (let dir of dirpaths) {
+  const fullPath = path.join(dir, text);
 
-      
-    
-   
+  try {
+    await fs.access(fullPath, fs.constants.X_OK);
+    console.log(`${text} is ${fullPath}`);
+    found = true;
+    break; // stop once found
+  } catch (err) {
+    // ignore
+  }
+}
 
+if (!found) {
+  console.log(`${text}: not found`);
+}
+
+rl.prompt();
     
   }
   else if(answer.startsWith("echo "))
