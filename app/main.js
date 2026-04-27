@@ -70,13 +70,13 @@ rl.on("line", async (answer) => {
     const dirpaths = process.env.PATH.split(path.delimiter);
     let found = false;
 
-    for (let dir of dirpaths) {
+      for (let dir of dirpaths) {
       const fullPath = path.join(dir, command);
 
       try {
-        await fs.access(fullPath, fs.constants.X_OK);
+        await fs.access(fullPath);
 
-        const child = spawn(fullPath, ...args, {
+        const child = spawn(fullPath, args, {
           stdio: "inherit",
         });
 
