@@ -34,13 +34,13 @@ rl.on("line",async (answer)=>{
         rl.prompt();
         return; 
       } catch (err) {
-        
+        console.log(`${text}: not found`);
+         rl.prompt();
       }
     }
 
       
-      console.log(`${text}: not found`);
-      rl.prompt();
+      
         
       
 
