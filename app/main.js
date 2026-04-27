@@ -9,7 +9,7 @@ const rl = readline.createInterface({
 rl.setPrompt("$ ");
 rl.prompt();
 rl.on("line",(answer)=>{
-  const allowed=["echo","exit"]
+  const allowed=["type","echo","exit"]
   if(answer.startsWith("type "))
   {
     const text=answer.slice(5);
@@ -19,6 +19,7 @@ rl.on("line",(answer)=>{
       {
         console.log(`${text} is a shell builtin`);
         rl.prompt();
+        return;
         
       }
     }
