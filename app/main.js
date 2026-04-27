@@ -15,15 +15,16 @@ rl.on("line",(answer)=>{
     const text=answer.slice(5);
     for(let i=0;i<allowed.length; i++)
     {
-      if(allowed[i]===text)
+      if(allowed.includes(text))
       {
-        console.log(`${text} is a shell builtin`);
-        rl.prompt();
-        return;
-        
+        console.log(`${text} is shell builtin`)
+      }
+      else
+      {
+        console.log(`${text}: not found`)
       }
     }
-    console.log(`${text}: not found`)
+    
     rl.prompt();
 
     
