@@ -13,7 +13,7 @@ rl.on("line",(answer)=>{
   if(answer.startsWith("type "))
   {
     const text=answer.slice(5);
-    for(let i=0;i<allowed.size(); i++)
+    for(let i=0;i<allowed.length; i++)
     {
       if(allowed[i]===text)
       {
