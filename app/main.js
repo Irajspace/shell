@@ -17,7 +17,7 @@ rl.on("line",(answer)=>{
     {
       if(allowed.includes(text))
       {
-        console.log(`${text} is shell builtin`)
+        console.log(`${text} is a shell builtin`)
       }
       else
       {
