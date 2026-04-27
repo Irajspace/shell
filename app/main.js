@@ -19,6 +19,7 @@ rl.on("line",(answer)=>{
       {
         console.log(`${text} is a shell builtin`);
         rl.prompt();
+        return;
       }
     }
     console.log(`${text}: not found`)
