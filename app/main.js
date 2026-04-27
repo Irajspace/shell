@@ -1,4 +1,5 @@
 const readline = require("readline");
+const path= require("path")
 const fs=require("fs").promises
 const rl = readline.createInterface({
   input: process.stdin,
@@ -8,7 +9,7 @@ const rl = readline.createInterface({
 
 rl.setPrompt("$ ");
 rl.prompt();
-rl.on("line",(answer)=>{
+rl.on("line",async (answer)=>{
   const allowed=["type","echo","exit"]
   if(answer.startsWith("type "))
   {
@@ -21,16 +22,27 @@ rl.on("line",(answer)=>{
         return;
         
       }
-      const path=process.env.PATH.split(path.delimiter);
-      for (let dirs of path)
+      const dirpath=process.env.PATH.split(path.delimiter);
+      for (let dirs of dirpath)
       {
         const fullPath=path.join(dir,text);
-        async function check()
-        {
-          await fs 
-        }
+         try {
+       
+        await fs.access(fullPath, fs.constants.X_OK);
+
+        console.log(`${text} is ${fullPath}`);
+        rl.prompt();
+        return; 
+      } catch (err) {
         
       }
+    }
+
+      
+      console.log(`${text}: not found`);
+      rl.prompt();
+        
+      
 
       
     
