@@ -1,5 +1,5 @@
 const readline = require("readline");
-
+const fs=require("fs").promises
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
@@ -17,16 +17,24 @@ rl.on("line",(answer)=>{
       if(allowed.includes(text))
       {
         console.log(`${text} is a shell builtin`)
+        rl.prompt();
+        return;
         
       }
-      else
+      const path=process.env.PATH.split(path.delimiter);
+      for (let dirs of path)
       {
-        console.log(`${text}: not found`)
+        const fullPath=path.join(dir,text);
+        async function check()
+        {
+          await fs 
+        }
         
       }
+
+      
     
-    
-    rl.prompt();
+   
 
     
   }
