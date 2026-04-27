@@ -25,7 +25,7 @@ rl.on("line",async (answer)=>{
       const dirpath=process.env.PATH.split(path.delimiter);
       for (let dirs of dirpath)
       {
-        const fullPath=path.join(dir,text);
+        const fullPath=path.join(dirs,text);
          try {
        
         await fs.access(fullPath, fs.constants.X_OK);
